@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo da Entrevista (IA) — João Victor</title>
+
+  <style>
+    :root{
+      /* ✅ EXATAMENTE as cores do seu print */
+      --p1:#dbd4ff;
+      --p2:#c7b0ff;
+      --p3:#AB82FF;
+      --p4:#8529FF;
+      --p5:#7814EB;
+      --p6:#610FC7;
+      --p7:#5212A1;
+      --p8:#330870;
+
+      /* neutros (para legibilidade) */
+      --white:#ffffff;
+      --ink:var(--p8);
+      --text:var(--p7);
+      --muted:var(--p6);
+      --line:var(--p2);
+
+      --radius:18px;
+      --shadow: 0 18px 40px rgba(51,8,112,.10);
+      --shadow2: 0 10px 20px rgba(51,8,112,.08);
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      line-height:1.55;
+
+      /* Fundo CLARO com “vibe Ploomes” usando só as cores do print */
+      background:
+        radial-gradient(900px 520px at 18% -10%, rgba(171,130,255,.55), transparent 60%),
+        radial-gradient(780px 520px at 92% 10%, rgba(133,41,255,.25), transparent 60%),
+        radial-gradient(900px 650px at 60% 120%, rgba(199,176,255,.45), transparent 55%),
+        linear-gradient(180deg, var(--p1) 0%, var(--white) 55%);
+    }
+
+    .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 60px}
+
+    /* Header */
+    .topbar{
+      display:flex;gap:14px;align-items:center;justify-content:space-between;
+      padding:16px 18px;
+      border-radius:calc(var(--radius) + 2px);
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, var(--white), rgba(219,212,255,.55));
+      box-shadow:var(--shadow);
+      position:sticky;top:14px;
+      backdrop-filter: blur(10px);
+      z-index:10;
+    }
+
+    .title{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .title h1{
+      margin:0;
+      font-size:18px;
+      font-weight:900;
+      letter-spacing:.2px;
+      color:var(--ink);
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+
+    .subtitle{
+      display:flex;gap:10px;flex-wrap:wrap;
+      font-size:12.8px;color:var(--muted);
+    }
+
+    /* Chips */
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid var(--p2);
+      background: rgba(219,212,255,.75);
+      color:var(--p7);
+      font-size:12.6px;
+    }
+    .chip strong{color:var(--ink);font-weight:850}
+
+    .brandline{
+      width:100%;
+      height:3px;
+      border-radius:999px;
+      margin-top:10px;
+      background: linear-gradient(90deg, var(--p2), var(--p3), var(--p4), var(--p5));
+    }
+
+    .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+    .btn{
+      cursor:pointer;
+      padding:9px 12px;border-radius:14px;
+      border:1px solid var(--p2);
+      background: rgba(255,255,255,.85);
+      color:var(--ink);
+      font-weight:850;font-size:12.8px;
+      transition:.15s transform,.15s box-shadow,.15s background;
+      box-shadow:var(--shadow2);
+      user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px);background:var(--white)}
+    .btn.primary{
+      border-color: transparent;
+      color:var(--white);
+      background: linear-gradient(135deg, var(--p5), var(--p4));
+      box-shadow: 0 16px 30px rgba(133,41,255,.18);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      margin-top:18px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+      .topbar{position:relative;top:auto}
+    }
+
+    /* Cards */
+    .card{
+      border-radius:var(--radius);
+      border:1px solid var(--p2);
+      background: var(--white);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card .hd{
+      padding:14px 16px;
+      border-bottom:1px solid var(--p2);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      background: linear-gradient(180deg, rgba(219,212,255,.75), rgba(255,255,255,.95));
+    }
+    .card .hd h2{margin:0;font-size:14.6px;font-weight:920;letter-spacing:.2px;color:var(--ink)}
+    .card .hd small{color:var(--muted);font-size:12.2px}
+    .card .bd{padding:14px 16px}
+
+    .muted{color:var(--muted);font-size:13.2px}
+    ul{margin:10px 0 0 18px;padding:0}
+    li{margin:6px 0;color:var(--text)}
+
+    .section{border-top:1px solid rgba(199,176,255,.9);padding-top:12px;margin-top:12px}
+    .section:first-child{border-top:none;padding-top:0;margin-top:0}
+
+    .h3{
+      margin:0 0 8px;
+      font-size:13.3px;
+      font-weight:950;
+      color:var(--ink);
+      display:flex;align-items:center;gap:10px;
+    }
+
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background:var(--p5);
+      box-shadow:0 0 0 4px rgba(219,212,255,.9);
+      border:1px solid rgba(133,41,255,.35);
+    }
+    .dot.warn{background:var(--p4)}
+    .dot.bad{background:var(--p8)}
+
+    /* KPI */
+    .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    @media (max-width:520px){ .kpi{grid-template-columns:1fr} }
+
+    .kpi .box{
+      padding:12px 12px;border-radius:16px;
+      border:1px solid var(--p2);
+      background: rgba(219,212,255,.55);
+    }
+    .kpi .label{font-size:12.2px;color:var(--p6);margin-bottom:6px;font-weight:800}
+    .kpi .val{font-size:22px;font-weight:950;letter-spacing:.2px;color:var(--ink)}
+    .kpi .val.soft{color:var(--p7)}
+    .kpi .val.mid{color:var(--p6)}
+
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      border:1px solid var(--p2);
+      background: rgba(219,212,255,.55);
+      font-size:12.6px;color:var(--p7);
+    }
+    .pill b{color:var(--ink)}
+
+    /* Questões */
+    .qbox{
+      border:1px solid var(--p2);
+      border-radius:16px;
+      padding:12px 12px;
+      background: rgba(219,212,255,.35);
+      margin-top:10px;
+    }
+    .qbox .qhd{
+      display:flex;justify-content:space-between;gap:10px;
+      flex-wrap:wrap;align-items:center;margin-bottom:8px;
+    }
+    .qtag{
+      font-family:var(--mono);
+      font-size:12.2px;
+      padding:4px 8px;border-radius:999px;
+      background: rgba(219,212,255,.85);
+      border:1px solid var(--p3);
+      color:var(--ink);
+      font-weight:850;
+    }
+    .qmeta{display:flex;gap:8px;flex-wrap:wrap}
+    .badge{
+      font-size:12.2px;
+      padding:4px 8px;border-radius:999px;
+      border:1px solid var(--p2);
+      background: rgba(255,255,255,.75);
+      color:var(--p7);
+      font-weight:750;
+    }
+    .badge strong{color:var(--ink)}
+
+    /* Callouts (em roxos do print) */
+    .callout{
+      padding:12px 12px;border-radius:16px;
+      border:1px solid var(--p3);
+      background: rgba(219,212,255,.65);
+      margin-top:12px;
+    }
+    .callout.warn{border-color:var(--p4);background: rgba(171,130,255,.35)}
+    .callout.bad{border-color:var(--p8);background: rgba(199,176,255,.35)}
+    .callout h4{margin:0 0 6px;font-size:13px;font-weight:950;color:var(--ink)}
+    .callout p{margin:0;color:var(--p7);font-size:13.1px}
+
+    details{
+      border:1px solid var(--p2);
+      border-radius:16px;
+      background: rgba(219,212,255,.35);
+      padding:10px 12px;
+      margin-top:10px;
+    }
+    summary{cursor:pointer;font-weight:900;color:var(--ink)}
+    summary::marker{color:var(--p5)}
+
+    .footer{
+      margin-top:18px;color:var(--p6);font-size:12.6px;
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      font-weight:750;
+    }
+    .mono{font-family:var(--mono)}
+    .hr{height:1px;background:rgba(199,176,255,.9);margin:12px 0}
+
+    /* ✅ PDF com as MESMAS CORES: força o navegador a não “lavar” os backgrounds */
+    @media print{
+      *{ -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body{ background: var(--white) !important; } /* evita “tinta” demais no papel */
+      .topbar{ position:relative; top:auto; box-shadow:none; }
+      .card{ box-shadow:none; }
+      .btn{ display:none; }
+      .wrap{ max-width:100%; padding:0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header class="topbar">
+      <div class="title">
+        <h1>Resumo da Entrevista (IA)</h1>
+        <div class="subtitle">
+          <span class="chip"><strong>Candidato:</strong> João Victor</span>
+          <span class="chip"><strong>Vaga:</strong> Analista de Implementação Jr.</span>
+          <span class="chip"><strong>Modelo:</strong> Híbrido (1x/semana) • Pinheiros — SP</span>
+        </div>
+        <div class="brandline" aria-hidden="true"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="copySummary()">Copiar resumo</button>
+        <button class="btn primary" onclick="downloadPDF()">Baixar PDF</button>
+      </div>
+    </header>
+
+    <main class="grid">
+
+      <!-- COLUNA ESQUERDA -->
+      <section class="card">
+        <div class="hd">
+          <h2>Panorama</h2>
+          <small>Resumo estruturado</small>
+        </div>
+        <div class="bd">
+
+          <div class="section">
+            <div class="h3"><span class="dot"></span> Requisitos-chave da vaga</div>
+            <ul>
+              <li>Raciocínio analítico e conhecimento em lógica de programação.</li>
+              <li>Configuração de fórmulas e estruturação de lógicas (programação).</li>
+              <li>Facilidade de trabalho em equipe e boa comunicação com cliente.</li>
+              <li>Conhecimento em Excel.</li>
+              <li>Diferenciais: JavaScript, metodologias ágeis, inglês.</li>
+              <li>Modelo de trabalho: Híbrido, 1x por semana presencial (Pinheiros - SP).</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <div class="h3"><span class="dot"></span> Quebra-gelo e contexto inicial</div>
+            <p class="muted">
+              João Victor conhecia a Ploomes por indicação de uma amiga que trabalha na área de design.
+              Mencionou ser amigo pessoal dela e do namorado há cerca de cinco anos.
+            </p>
+          </div>
+
+          <div class="section">
+            <div class="h3"><span class="dot"></span> Ploomes, história e cultura</div>
+            <p class="muted">
+              O candidato indicou que a proposta de crescimento rápido, autonomia e foco em pessoas “faz sentido”
+              e “se encaixa”. Está cursando Desenvolvimento de Software e tem interesse em lógica e automação,
+              alinhando-se ao modelo da empresa.
+            </p>
+          </div>
+
+          <div class="section">
+            <div class="h3"><span class="dot"></span> Trajetória e experiência</div>
+            <ul>
+              <li>Trabalho informal em gráfica desde os 16 anos (clientes, produção, compras).</li>
+              <li>Direito (interrompido em 2021/2022) e aprendiz de almoxarifado no SENAI (2019) com SAP básico.</li>
+              <li>Supervisor no IBGE (até 2024), liderando equipe de 10 recenseadores e treinamentos.</li>
+              <li>Professor de inglês por 6 meses (turmas mistas).</li>
+              <li>Fatec Mauá (Tecnólogo, 3º semestre): HTML, CSS, JavaScript, React e PHP.</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <div class="h3"><span class="dot"></span> Objetivos e motivação</div>
+            <p class="muted">
+              Busca concluir a faculdade e se estabelecer em cargo júnior/pleno, com autonomia para resolver problemas
+              reais e gerar impacto. Motivação por transição para tecnologia via amigos na área e analogia com idiomas
+              (ensinou inglês e estuda alemão). Interesse também em Segurança da Informação.
+            </p>
+          </div>
+
+          <div class="section">
+            <div class="h3"><span class="dot"></span> Remuneração, benefícios e modelo</div>
+            <ul>
+              <li><span class="pill"><b>Modelo:</b> CLT</span></li>
+              <li><span class="pill"><b>Pretensão:</b> R$ 2.500,00</span> <span class="pill"><b>Budget:</b> R$ 3.500,00</span></li>
+              <li><span class="pill"><b>Híbrido:</b> 1x/semana • Auxílio mobilidade + ajuda home office</span></li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <div class="h3"><span class="dot"></span> Próximos passos</div>
+            <ul>
+              <li>Case técnico.</li>
+              <li>Bate-papo com a gerente da área (e possivelmente coordenador).</li>
+              <li>TA enviará 2 testes de perfil (não excludentes) via WhatsApp.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- COLUNA DIREITA -->
+      <aside class="card">
+        <div class="hd">
+          <h2>Parecer e notas</h2>
+          <small>Fit + alertas</small>
+        </div>
+        <div class="bd">
+
+          <div class="kpi">
+            <div class="box">
+              <div class="label">Fit Geral</div>
+              <div class="val soft">9</div>
+            </div>
+            <div class="box">
+              <div class="label">Fit Técnico</div>
+              <div class="val mid">8</div>
+            </div>
+            <div class="box">
+              <div class="label">Fit Cultural</div>
+              <div class="val soft">9</div>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top:12px;">
+            <h4>Recomendação</h4>
+            <p><b>Avançar.</b> Perfil promissor para vaga júnior, com bom desempenho no teste e fit cultural.</p>
+          </div>
+
+          <div class="section">
+            <div class="h3"><span class="dot"></span> Pontos fortes</div>
+            <ul>
+              <li>Lógica bem desenvolvida (teste + faculdade).</li>
+              <li>Boa comunicação com públicos diferentes.</li>
+              <li>Proatividade e aprendizado rápido.</li>
+              <li>Diferenciais: JavaScript, metodologias ágeis e inglês.</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <div class="h3"><span class="dot warn"></span> Pontos de atenção</div>
+            <ul>
+              <li>Excel: experiência formal básica.</li>
+              <li>Vivência em automação/configuração mais acadêmica (precisa aprender Ploomes).</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <div class="h3"><span class="dot"></span> Teste de lógica (obrigatório)</div>
+
+            <div class="qbox">
+              <div class="qhd">
+                <span class="qtag">Q5 • Conjuntos</span>
+                <div class="qmeta">
+                  <span class="badge"><strong>Realizou:</strong> Sim</span>
+                  <span class="badge"><strong>Modo:</strong> Autônomo</span>
+                  <span class="badge"><strong>Dificuldade:</strong> N/I</span>
+                </div>
+              </div>
+              <div class="muted">Raciocínio direto e pragmático.</div>
+            </div>
+
+            <div class="qbox">
+              <div class="qhd">
+                <span class="qtag">Q6 • Equações</span>
+                <div class="qmeta">
+                  <span class="badge"><strong>Dificuldade:</strong> N/I</span>
+                </div>
+              </div>
+              <div class="muted">Raciocínio algébrico claro e estruturado.</div>
+            </div>
+
+            <div class="qbox">
+              <div class="qhd">
+                <span class="qtag">Q11 • Conjuntos (Imagem)</span>
+                <div class="qmeta">
+                  <span class="badge"><strong>Dificuldade:</strong> N/I</span>
+                </div>
+              </div>
+              <div class="muted">Classificação hierárquica (conjunto e subconjuntos).</div>
+            </div>
+
+            <div class="qbox">
+              <div class="qhd">
+                <span class="qtag">Q14 • Proposições</span>
+                <div class="qmeta">
+                  <span class="badge"><strong>Dificuldade:</strong> 8</span>
+                </div>
+              </div>
+              <div class="muted">Teste de hipóteses; teve dificuldade por tempo.</div>
+            </div>
+
+            <div class="callout warn">
+              <h4>Observação</h4>
+              <p>Recrutadora informou acerto total das questões.</p>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="h3"><span class="dot bad"></span> Alertas automáticos</div>
+            <div class="callout bad">
+              <h4>Ajuste de tom</h4>
+              <p>Parecer contém linguagem subjetiva. Ajustar para tom neutro.</p>
+            </div>
+            <div class="callout warn">
+              <h4>Padronização</h4>
+              <p>Padronizar para “Parecer João Victor:”.</p>
+            </div>
+
+            <details>
+              <summary>Metadados do relatório</summary>
+              <div class="hr"></div>
+              <div class="muted">
+                <div><b>Etapas do roteiro:</b> 8/8</div>
+                <div><b>Resumo:</b> 829 palavras / 5679 caracteres</div>
+                <div><b>Parecer:</b> 327 palavras / 2226 caracteres</div>
+                <div class="hr"></div>
+                <div class="mono">Validação: Fit Geral (true) • Fit Técnico (true) • Fit Cultural (true)</div>
+              </div>
+            </details>
+          </div>
+
+        </div>
+      </aside>
+
+    </main>
+
+    <div class="footer">
+      <div>Gerado a partir do resumo da entrevista (IA). Use como apoio — não substitui avaliação humana.</div>
+      <div class="mono">Paleta: #dbd4ff • #c7b0ff • #AB82FF • #8529FF • #7814EB • #610FC7 • #5212A1 • #330870</div>
+    </div>
+
+  </div>
+
+  <script>
+    function downloadPDF(){
+      // ✅ Mantém as cores (CSS print-color-adjust já está configurado)
+      // Abre o diálogo de impressão do navegador — escolha “Salvar como PDF”.
+      window.print();
+    }
+
+    function copySummary() {
+      const text =
+`Resumo da Entrevista (IA)
+Candidato: João Victor
+Vaga: Analista de Implementação Jr.
+
+Recomendação: Avançar
+Fit Geral: 9 | Fit Técnico: 8 | Fit Cultural: 9
+
+Pontos fortes:
+- Lógica bem desenvolvida
+- Boa comunicação
+- Proatividade e aprendizado rápido
+- Diferenciais: JavaScript, ágil e inglês
+
+Pontos de atenção:
+- Excel básico
+- Precisa ganhar vivência prática em automação/configuração (Ploomes)
+
+Próximos passos:
+- Case técnico
+- Conversa com gerente (e possivelmente coordenador)
+- 2 testes de perfil via WhatsApp`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.btn');
+        btn.textContent = 'Copiado!';
+        setTimeout(()=> btn.textContent='Copiar resumo', 1200);
+      }).catch(() => alert('Não foi possível copiar automaticamente. Selecione e copie manualmente.'));
+    }
+  </script>
+</body>
+</html>
